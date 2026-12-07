@@ -4,11 +4,11 @@ Tags: spei, clabe, transferencia bancaria, bank transfer, comprobante de pago
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.3
+Stable tag: 0.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept bank transfers through SPEI to your Mexican CLABE with no gateway fees: clear instructions, auto-cancel and tracking keys to verify in CEP.
+Accept SPEI transfers to your Mexican CLABE with no gateway fees. Customers report the tracking key; the Pro add-on confirms SPEI with Banxico's CEP.
 
 == Description ==
 
@@ -33,9 +33,9 @@ WooCommerce ships with "Direct bank transfer", but it is designed around IBAN an
 
 The method is only offered at checkout when the store currency is Mexican pesos (MXN).
 
-**Lion Systems SPEI Pro (optional paid add-on)**
+**Lion Systems SPEI Pro: confirm SPEI payments with Banxico's CEP (optional paid add-on)**
 
-Everything above is free and stays free. If you receive many SPEI payments a day, the separate Pro add-on verifies them in batches instead of one by one:
+Everything above is free and stays free. If you receive many SPEI payments a day, the separate Pro add-on confirms them against Banxico's CEP in batches instead of one by one:
 
 * Builds the file with all reported payments (up to 500) for Banxico's batch CEP lookup.
 * You upload the ZIP that Banxico returns, and orders whose receipt matches the amount and your CLABE are marked as paid. The rest stay on hold with a note.
@@ -56,7 +56,9 @@ Built by [Lion Systems](https://www.lionsystems.com.mx/), Mexico. This is an ind
 
 = Does it confirm payments automatically? =
 
-No. This version does not connect to your bank. The customer reports the tracking key and you verify the transfer in Banxico's CEP with one click from the order. Then you change the order to "Processing".
+The free plugin does not connect to your bank: the customer reports the tracking key and you verify the transfer in Banxico's CEP with one click from the order, then change the order to "Processing".
+
+The optional Pro add-on confirms SPEI payments with Banxico's CEP in batches: it builds the lookup file with up to 500 reported payments, you upload the ZIP that Banxico returns, and every order whose receipt matches the amount and your CLABE is marked as paid. It never logs into your bank or into Banxico for you.
 
 = Can I verify many payments at once? =
 
@@ -116,6 +118,10 @@ It only displays a link to Banco de México's public CEP (Comprobante Electróni
 8. Order notes after an automatic cancellation: the unpaid order is cancelled and stock is released.
 
 == Changelog ==
+
+= 0.2.4 =
+* New: if a customer reports a tracking key that was already reported in another SPEI order, the store sees a warning in the order note, the order screen and the payment-reported email (it may be a reused receipt). The customer is not told about other orders.
+* New: after 5 paid SPEI orders, store managers see a one-time notice on the WooCommerce orders and settings screens asking for a review on WordPress.org. It can be closed for good and sends no data.
 
 = 0.2.3 =
 * Admin: a dismissible "getting started" notice reminds you to add your CLABE and enable the method while SPEI is not ready to take payments (only for store managers, only on the Plugins, Dashboard and Orders screens, only with MXN).

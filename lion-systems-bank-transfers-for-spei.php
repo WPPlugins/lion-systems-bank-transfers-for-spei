@@ -3,7 +3,7 @@
  * Plugin Name:          Lion Systems Bank Transfers for SPEI
  * Plugin URI:           https://www.lionsystems.com.mx/plugins/spei-woocommerce
  * Description:          Accept bank transfers through SPEI to your Mexican CLABE: clear instructions with copy buttons, order-number reference, automatic cancellation of unpaid orders and tracking-key reports to verify in Banxico's CEP.
- * Version:              0.2.3
+ * Version:              0.2.4
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TSMX_VERSION', '0.2.3' );
+define( 'TSMX_VERSION', '0.2.4' );
 define( 'TSMX_FILE', __FILE__ );
 define( 'TSMX_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSMX_URL', plugin_dir_url( __FILE__ ) );
@@ -53,6 +53,7 @@ add_action(
 		require_once TSMX_DIR . 'includes/class-tsmx-gateway.php';
 		require_once TSMX_DIR . 'includes/class-tsmx-vencimiento.php';
 		require_once TSMX_DIR . 'includes/class-tsmx-pago-reportado.php';
+		require_once TSMX_DIR . 'includes/class-tsmx-resena.php';
 
 		add_filter(
 			'woocommerce_payment_gateways',
@@ -65,6 +66,7 @@ add_action(
 		TSMX_Gateway::registrar_ganchos();
 		TSMX_Vencimiento::init();
 		TSMX_Pago_Reportado::init();
+		TSMX_Resena::init();
 	}
 );
 
