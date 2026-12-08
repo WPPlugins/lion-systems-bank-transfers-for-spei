@@ -4,7 +4,7 @@ Tags: spei, clabe, transferencia bancaria, bank transfer, comprobante de pago
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.4
+Stable tag: 0.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Accept SPEI transfers to your Mexican CLABE with no gateway fees. Customers repo
 == Description ==
 
 WooCommerce ships with "Direct bank transfer", but it is designed around IBAN and SWIFT. In Mexico people pay by **SPEI to an 18-digit CLABE**. This plugin adds a payment method built for that flow.
+
+**What you need:** a store in Mexican pesos (MXN), your 18-digit CLABE and the account holder's name. Setup takes about 2 minutes (see Installation).
 
 **For your customers**
 
@@ -48,11 +50,17 @@ Built by [Lion Systems](https://www.lionsystems.com.mx/), Mexico. This is an ind
 == Installation ==
 
 1. Install and activate the plugin.
-2. Go to WooCommerce → Settings → Payments → SPEI transfer.
-3. Enter bank, beneficiary and CLABE, and choose how many hours customers have to pay.
-4. Enable the method and save.
+2. Check that your store currency is Mexican peso (MXN) in WooCommerce → Settings → General. SPEI is only offered in MXN.
+3. Go to WooCommerce → Settings → Payments → SPEI transfer → Manage.
+4. Enter the beneficiary and your CLABE. The bank is detected from the CLABE, and the check digit is validated when you save.
+5. Tick "Enable", choose how many hours customers have to pay (48 by default) and save.
+6. Place a test order from a private browser window: you should see SPEI at checkout and your CLABE on the order received page.
 
 == Frequently Asked Questions ==
+
+= I enabled SPEI but my customers do not see it at checkout. Why? =
+
+SPEI is only shown when three things are true: the store currency is Mexican peso (MXN), the CLABE is saved and valid, and the beneficiary name is filled in. Check them in WooCommerce → Settings → General (currency) and WooCommerce → Settings → Payments → SPEI transfer, save, and place a test order from a private browser window.
 
 = Does it confirm payments automatically? =
 
@@ -66,7 +74,7 @@ Not in this free plugin: here you verify each transfer in the CEP from its order
 
 = Can you set it up for me? =
 
-Yes, if you prefer not to do it yourself. Lion Systems offers an optional paid setup service, "SPEI ready in 48 hours": installation, your CLABE configuration, an end-to-end test with a real transfer, 30 minutes of training for whoever handles payments, and the first year of the Pro add-on. It costs $2,900 MXN + VAT, one-time. Details at [lionsystems.com.mx](https://www.lionsystems.com.mx/plugins/spei-woocommerce?utm_source=wporg&utm_medium=readme&utm_campaign=spei-listo-48h). The plugin works the same without it.
+Yes, if you prefer not to do it yourself. Lion Systems offers an optional paid setup service, "SPEI ready in 48 hours": installation, your CLABE configuration, an end-to-end test with a real transfer, a recorded training video for whoever handles payments, and the first year of the Pro add-on. It costs $2,900 MXN + VAT, one-time. Details at [lionsystems.com.mx](https://www.lionsystems.com.mx/plugins/spei-woocommerce?utm_source=wporg&utm_medium=readme&utm_campaign=spei-listo-48h). The plugin works the same without it.
 
 = Can I use my card or account number instead of the CLABE? =
 
@@ -118,6 +126,13 @@ It only displays a link to Banco de México's public CEP (Comprobante Electróni
 8. Order notes after an automatic cancellation: the unpaid order is cancelled and stock is released.
 
 == Changelog ==
+
+= 0.2.5 =
+* Setup: the method cannot be turned on from WooCommerce → Settings → Payments until the CLABE and beneficiary are filled in and the store uses Mexican pesos. WooCommerce now shows "Action needed" and opens the SPEI settings instead of showing an active method that customers never see.
+* Setup: the SPEI settings page says what is missing (CLABE, beneficiary or currency), and the getting-started notice warns when the store currency is not MXN, with a link to change it.
+* Order screen: when a customer reports a payment, the SPEI box mentions the optional Pro add-on for checking many payments at once (only if Pro is not installed).
+* Fix: a negative number of hours to pay is saved as 0 instead of being turned into a positive number.
+* Readme: what you need, installation in 6 steps with a test order, and a FAQ for when SPEI does not appear at checkout.
 
 = 0.2.4 =
 * New: if a customer reports a tracking key that was already reported in another SPEI order, the store sees a warning in the order note, the order screen and the payment-reported email (it may be a reused receipt). The customer is not told about other orders.
